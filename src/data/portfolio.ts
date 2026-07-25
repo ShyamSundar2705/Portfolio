@@ -57,29 +57,37 @@ export const personal: PersonalInfo = {
   linkedin: "https://www.linkedin.com/in/arshyamsundar/",
   email: "shyamarunach@gmail.com",
   location: "Puducherry, India",
-  resumeUrl: "https://drive.google.com/uc?export=download&id=1zx1PGLK9lzZc7v6mEwkDKfgxPWe8b2LB",
+  resumeUrl: "https://drive.google.com/uc?export=download&id=1JNPCE1fhFuNr3M5tmnOEbv-09lF7hmB6",
 };
 
 export const skills: Skill[] = [
   {
+    category: "Languages",
+    items: ["Python", "JavaScript", "TypeScript", "C", "Java"],
+  },
+  {
     category: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "HTML", "CSS"],
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
   },
   {
     category: "Backend",
-    items: ["Node.js", "FastAPI", "Python", "REST APIs", "JWT Auth"],
-  },
-  {
-    category: "Cloud & DevOps",
-    items: ["AWS Lambda", "S3", "DynamoDB", "API Gateway", "Cognito", "EC2", "Docker", "Vercel"],
+    items: ["Node.js", "FastAPI", "Flask", "REST APIs"],
   },
   {
     category: "AI & ML",
-    items: ["LangGraph", "Groq API", "Llama 3.1", "Prompt Engineering"],
+    items: ["LangGraph", "Groq API", "Hugging Face", "Ollama", "Prompt Engineering", "NLP"],
+  },
+  {
+    category: "Data & Vision",
+    items: ["NumPy", "Pandas", "Scikit-learn", "OpenCV"],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: ["AWS Lambda", "S3", "DynamoDB", "API Gateway", "EC2", "Docker"],
   },
   {
     category: "Tools & Others",
-    items: ["Git", "GitHub", "Postman", "VS Code", "Linux"],
+    items: ["Git", "GitHub", "VS Code"],
   },
 ];
 
@@ -88,16 +96,16 @@ export const projects: Project[] = [
     title: "VaidyaScribe",
     description:
       "Tamil/English multilingual AI clinical documentation system with SOAP note generation, prescription pad, burnout dashboard, and patient history search.",
-    tech: ["FastAPI", "LangGraph", "React 19", "Groq", "Docker", "AWS EC2", "Let's Encrypt SSL"],
+    tech: ["Python", "FastAPI", "LangGraph", "React 19", "Groq API", "Docker", "EC2"],
     github: "https://github.com/ShyamSundar2705",
     live: null,
     badge: "Hackathon — Cognizant Technoverse 2026",
   },
   {
-    title: "Resume Insights",
+    title: "AI Resume Analyzer & Job Matcher",
     description:
       "Cloud-based resume analyzer and skill gap detection system using serverless AWS infrastructure and LLM-powered analysis.",
-    tech: ["React", "Vite", "AWS Lambda", "S3", "DynamoDB", "API Gateway", "Groq API", "Tailwind CSS"],
+    tech: ["React", "AWS Lambda", "S3", "DynamoDB", "API Gateway", "Groq API", "Tailwind CSS"],
     github: "https://github.com/ShyamSundar2705",
     live: null,
     badge: "Mini Project",
@@ -106,7 +114,7 @@ export const projects: Project[] = [
     title: "StudyTrack",
     description:
       "Full-stack mobile study-timer app for logging focused sessions, tracking streaks, viewing study insights with heatmaps and charts, and competing in real-time study groups with a live leaderboard.",
-    tech: ["React Native", "Expo", "Fastify", "TypeScript", "PostgreSQL", "Prisma", "Supabase Auth", "Socket.io"],
+    tech: ["React Native", "TypeScript", "Socket.io"],
     github: "https://github.com/ShyamSundar2705/StudyTrack",
     live: null,
     liveLabel: "Local / Device",
@@ -116,7 +124,7 @@ export const projects: Project[] = [
     title: "Gesture-Based Home Automation",
     description:
       "Camera-based gesture-controlled home automation. Recognizes hand gestures in real-time using OpenCV and MediaPipe, sending commands to an ESP32 microcontroller via serial — no internet dependency.",
-    tech: ["Python", "OpenCV", "MediaPipe", "PySerial", "ESP32", "Arduino C++"],
+    tech: ["Python", "OpenCV", "MediaPipe", "ESP32"],
     github: "https://github.com/ShyamSundar2705/Gesture_Based_Home_Automation",
     live: null,
     liveLabel: "Local / Device",
@@ -160,8 +168,8 @@ export const education: Education = {
 
 export const stats: Stat[] = [
   { label: "Projects Shipped", value: "4+" },
-  { label: "Cloud Certifications", value: "3" },
-  { label: "Hackathon", value: "1" },
+  { label: "Hackathons", value: "5" },
+  { label: "Internships", value: "3" },
 ];
 
 export const navLinks: NavLink[] = [
