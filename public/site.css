@@ -1,0 +1,118 @@
+/* The palette and type exactly as start.mjs printed them (blue-black-cornflower, urbanist). Linked after
+   the kit's stylesheets: layout.css resets --ly-scale. */
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* ---- page CSS: only what sits inside a visual and the kit lacks ---- */
+
+/* Hero window: VaidyaScribe drawn as one app window (the centred hero's slot). */
+.d-win { border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); text-align: left; }
+.d-win--dark { background: #131824; color: #e9edf3; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+.d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa3b2; }
+.d-win__bar b { color: #e9edf3; font-weight: 500; }
+.d-win__bar .sp { flex: 1; }
+.d-win__dots { display: flex; gap: 6px; }
+.d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #343b4a; }
+.d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+.inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #8891a1; font-size: 13px; }
+.inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+.inbox .t.is-on { background: rgb(255 255 255 / .07); }
+.inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 13px/1 var(--font-text); font-style: normal; color: #0a0d14; background: var(--tone); }
+.inbox .t b { font-weight: 500; color: #e9edf3; }
+.inbox .t time { color: #8891a1; font-size: 13px; }
+.inbox .t span { grid-column: 2 / -1; color: #9aa3b2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo { display: grid; min-width: 0; align-content: start; }
+.d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
+.d-msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+.d-msg--me { justify-self: end; background: #e9edf3; color: #0a0d14; border-bottom-right-radius: 6px; }
+.d-msg--bot { max-width: 88%; background: #1f2636; color: #e9edf3; border-bottom-left-radius: 6px; }
+.d-msg small { display: inline; margin: 0 0 0 8px; font-size: 13px; opacity: .7; white-space: nowrap; }
+.d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa3b2; }
+.d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+.acts { display: flex; gap: 8px; }
+.acts span { height: 30px; padding: 0 12px; border-radius: var(--r-btn, 8px); display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #5ab9fc; color: #0a0d14; }
+.acts span + span { background: rgb(255 255 255 / .08); color: #e9edf3; }
+/* the frame's ground when WebGL is not there: the lit ground's dark tones */
+.hero__window { background: radial-gradient(120% 80% at 70% 110%, #2b4a3f 0 30%, transparent 70%), linear-gradient(#152033, #0f1826 60%, #1b2b2a); }
+/* below 1024 the window shows the open consultation alone (the centred hero's rule at 390: the list column goes) */
+@media (max-width: 1023px) {
+  .d-win__body { grid-template-columns: 1fr; }
+  .inbox { display: none; }
+}
+@media (max-width: 639px) { .d-win__bar .sp ~ span { display: none; } }
+/* the pill runs on the container's lines once the column is narrow */
+@media (max-width: 1023px) { .hero--centred .hero__c { width: 100%; } .hero--centred .hero__c > .pill { justify-self: stretch; justify-content: center; width: 100%; } }
+
+/* Projects: one panel height for the group of four cards */
+#projects .panel { --p-h: 280px; }
+@media (max-width: 1279px) { #projects .panel { --p-h: 220px; } }
+/* 640 to 1023 the cards stack one a row: the panels share what each screen leaves (1024 and 1180 tall) */
+/* the band centres its content by default; this section reads from its top like every other */
+#projects { align-content: start; }
+/* 640 to 1023 the cards stay two-up and the panels take the height each tall screen leaves */
+@media (min-width: 640px) and (max-width: 1023px) { #projects .panel { --p-h: calc(100svh - 520px); } }
+/* the dealt grounds (bg-band, bg-dusk) set a section's floor from --g-screen: whole screens, as the plan says */
+#projects { --g-screen: calc(2 * 100svh); }
+#skills { --g-screen: 100svh; }
+@media (max-width: 639px) {
+  #projects .panel { --p-h: 88px; }
+  /* the dealt grounds (bg-band, bg-dusk) take their phone height from --g-screen: two whole screens here */
+  #projects { --g-screen: calc(2 * 100lvh); padding-top: var(--padt); }
+  #projects-h .muted { display: none; }
+  /* the phone's shorter panel shows each fragment's first rows whole, never a row half under the edge */
+  #projects .ui-search__row:nth-child(n+2), #projects .ui-search__foot, #projects .ui-tg:nth-child(n+3) { display: none; }
+}
+/* under 360px the logo keeps its mark; the name stays for screen readers, so the bar fits beside the button */
+@media (max-width: 359px) { .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+/* AWS: the lanes diagram in its panel; the facts as plain lines */
+#aws .panel { --p-h: 520px; }
+/* on a phone the lanes stack and their captions sit on the panel itself: the dark surface keeps them legible */
+/* below 1280 the lanes stack and their captions sit on the panel itself: the dark surface keeps them legible */
+@media (max-width: 1279px) { #aws .panel { background: var(--g-alt); } #aws .panel::before { display: none; } }
+/* a phone holds the section in one screen: the facts list goes, the diagram and its words stay */
+@media (max-width: 639px) { #aws .panel { --p-h: 300px; } #aws .facts { display: none; } }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+
+/* Skills: the integrations grid, eleven tiles across (four on a phone), each a real icon over its name */
+.skills__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--s-7) var(--gutter, 24px); }
+.skill { display: grid; justify-items: start; gap: var(--s-3); }
+/* the name comes first in the markup (it is the tile's text); the icon sits above it on screen */
+.skill .ic-tile { order: -1; }
+.skill .t-label { line-height: 1.25; }
+/* the 33 tiles stack into two phone screens */
+@media (max-width: 639px) { #skills { --hm: 2; --g-screen: calc(2 * 100lvh); } }
+/* 640 to 1023: three columns of eleven, each tool's icon beside its name, so the 33 fill every row */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--gutter, 24px); }
+  .skill { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
+  .skill .ic-tile { order: 0; }
+  .skill .ic-tile { --tile: 40px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .skills__grid { column-gap: var(--s-4); } }
+@media (max-width: 639px) { .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); } }
+
+/* Record: the three figures stacked in the left column */
+.record__stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+@media (max-width: 1023px) { .record__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+
+/* Message: the form on the alternate ground */
+.contact__form textarea { min-height: 200px; }
+@media (max-width: 639px) { .contact__form textarea { min-height: 96px; } }
+
+/* Hero: the lead is text people read, so it takes the ink (7:1); the window's pause disc sits on the
+   lit ground, so its focus ring takes the page's dark ground to stay visible there */
+.hero--centred .hero__lead { color: var(--ink); }
+.hero__window > .ui-pause:focus-visible { outline: 2px solid var(--p-bg); outline-offset: 2px; }
+.d-win .ui-pause:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
