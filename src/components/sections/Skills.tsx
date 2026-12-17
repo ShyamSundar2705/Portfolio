@@ -1,57 +1,23 @@
-import { Monitor, Server, Cloud, Brain, Wrench } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { GradientText } from "@/components/ui/GradientText";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { skills } from "@/data/portfolio";
+import { skills, skillsSection } from "@/data/portfolio";
+import { esc, icon } from "@/lib/html";
 
-const categoryIcons: Record<string, LucideIcon> = {
-  Frontend: Monitor,
-  Backend: Server,
-  "Cloud & DevOps": Cloud,
-  "AI & ML": Brain,
-  "Tools & Others": Wrench,
+// integrations-grid, big grid (sections-library.md): one frame across the .wrap holding every tool by its
+// real full-colour icon over its name, in the resume's category order. Eleven across, three rows.
+
+const markup = (): string => {
+  const tiles = skills
+    .flatMap((group) => group.items.map((item) => ({ ...item, group: group.category })))
+    .map(
+      (item) =>
+        `<li class="skill" title="${esc(item.group)}"><span class="t-label">${esc(item.name)}</span><span class="ic-tile ic-tile--56">${icon(item.icon, 32)}</span></li>`,
+    )
+    .join("");
+  return `<div class="section-head"><h2 id="skills-h">${esc(skillsSection.h2)} <span class="muted">${esc(skillsSection.muted ?? "")}</span></h2></div>
+  <ul class="skills__grid" aria-label="Tools and languages">${tiles}</ul>`;
 };
 
-export const Skills = () => {
-  return (
-    <section id="skills" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold">
-            <GradientText>Skills</GradientText>
-          </h2>
-          <p className="text-white/40 mt-3 text-sm">Technologies I work with</p>
-        </AnimatedSection>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {skills.map((skill, i) => {
-            const Icon: LucideIcon = categoryIcons[skill.category] ?? Wrench;
-            return (
-              <AnimatedSection key={skill.category} delay={i * 0.08}>
-                <GlassCard className="p-5 h-full" hover>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500/15 to-purple-600/15 border border-white/10">
-                      <Icon size={17} className="text-blue-400" strokeWidth={1.8} />
-                    </div>
-                    <h3 className="text-white font-semibold text-sm">{skill.category}</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {skill.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 text-xs rounded-full bg-white/5 border border-white/10 text-white/60"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </GlassCard>
-              </AnimatedSection>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
+export const Skills = () => (
+  <section suppressHydrationWarning className="section bg-dusk" id={skillsSection.id} aria-labelledby="skills-h">
+    <div suppressHydrationWarning className="wrap" dangerouslySetInnerHTML={{ __html: markup() }} />
+  </section>
+);

@@ -1,23 +1,28 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
-import { Experience } from "@/components/sections/Experience";
-import { Education } from "@/components/sections/Education";
+import { Architecture } from "@/components/sections/Architecture";
+import { Record } from "@/components/sections/Record";
+import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/sections/Footer";
+
+// Plan in screens (1440x900): hero 1 · projects 2 (features-2x2) · aws 1 (split + lanes diagram) ·
+// record 1 (counter-rolls moment, rows) · skills 1 (integrations grid) · message 1 (form) · footer 1.
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#0a0a0f]">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Education />
-      <Contact />
-    </main>
+      <main id="top">
+        <Hero />
+        <Projects />
+        <Architecture />
+        <Record />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The tasteskill kit, copied unchanged from the skill (the finish gate fails an edited kit file).
+    "public/assets/**",
+    ".claude/**",
+    ".taste-skill/**",
   ]),
 ]);
 
