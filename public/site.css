@@ -85,19 +85,19 @@
 @media (max-width: 639px) { #aws .panel { --p-h: 300px; } #aws .facts { display: none; } }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
 
-/* Skills: the integrations grid, eleven tiles across (four on a phone), each a real icon over its name */
-.skills__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--s-7) var(--gutter, 24px); }
-.skill { display: grid; justify-items: start; gap: var(--s-3); }
+/* Skills: the integrations grid, five tiles across (three below 1024px), each a real icon over its name.
+   The fifteen tiles fill three rows on a desktop and five on a tablet or phone; the AWS tile's long name
+   (its services in brackets) wraps inside its own column. */
+.skills__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-7) var(--gutter, 24px); }
+.skill { display: grid; justify-items: start; gap: var(--s-3); min-width: 0; }
 /* the name comes first in the markup (it is the tile's text); the icon sits above it on screen */
 .skill .ic-tile { order: -1; }
-.skill .t-label { line-height: 1.25; }
-/* the 33 tiles stack into two phone screens */
-@media (max-width: 639px) { #skills { --hm: 2; --g-screen: calc(2 * 100lvh); } }
-/* 640 to 1023: three columns of eleven, each tool's icon beside its name, so the 33 fill every row */
+.skill .t-label { line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
+/* 640 to 1023: three columns, each tool's icon beside its name */
 @media (min-width: 640px) and (max-width: 1023px) {
   .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--gutter, 24px); }
   .skill { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
-  .skill .ic-tile { order: 0; }
+  .skill .ic-tile { order: 0; flex: none; }
   .skill .ic-tile { --tile: 40px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .skills__grid { column-gap: var(--s-4); } }

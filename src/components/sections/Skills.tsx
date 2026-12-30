@@ -2,7 +2,8 @@ import { skills, skillsSection } from "@/data/portfolio";
 import { esc, icon } from "@/lib/html";
 
 // integrations-grid, big grid (sections-library.md): one frame across the .wrap holding every tool by its
-// real full-colour icon over its name, in the resume's category order. Eleven across, three rows.
+// real full-colour icon over its name, in the data's group order (the group
+// is each tile's title). Five across on a desktop, three below 1024px.
 
 const markup = (): string => {
   const tiles = skills

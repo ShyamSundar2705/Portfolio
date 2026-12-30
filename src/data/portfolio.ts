@@ -374,82 +374,56 @@ export const education: Education = {
   year: "2023 to 2027",
 };
 
-export const skillsSection: SectionHead = {
-  id: "skills",
-  h2: "33 tools in 7 skill groups.",
-  muted: "Languages, frameworks and cloud tools from the four projects.",
-};
-
+// The skills list holds only what Shyam can defend in an interview. AWS is one entry, its services named in
+// brackets, so the heading counts the groups rather than the tiles.
 export const skills: Skill[] = [
   {
     category: "Languages",
     items: [
+      { name: "Java", icon: "java" },
       { name: "Python", icon: "python" },
       { name: "JavaScript", icon: "javascript" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "C", icon: "file:c" },
-      { name: "Java", icon: "java" },
     ],
   },
   {
-    category: "Frontend",
+    category: "Web",
     items: [
       { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextjs" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Node.js", icon: "nodejs" },
       { name: "HTML", icon: "logos:html-5" },
       { name: "CSS", icon: "css" },
-    ],
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Node.js", icon: "nodejs" },
-      { name: "FastAPI", icon: "fastapi" },
-      { name: "Flask", icon: "flask" },
       { name: "REST APIs", icon: "ui:webhook" },
     ],
   },
   {
-    category: "AI & ML",
+    category: "Databases",
     items: [
-      { name: "LangGraph", icon: "si:langgraph" },
-      { name: "Groq API", icon: "groq" },
-      { name: "Hugging Face", icon: "hugging-face" },
-      { name: "Ollama", icon: "ollama" },
-      { name: "Prompting", icon: "ui:message-square-text" },
-      { name: "NLP", icon: "ui:languages" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "Supabase", icon: "supabase" },
     ],
   },
   {
-    category: "Data & Vision",
-    items: [
-      { name: "NumPy", icon: "logos:numpy" },
-      { name: "Pandas", icon: "logos:pandas-icon" },
-      { name: "Scikit-learn", icon: "si:scikitlearn" },
-      { name: "OpenCV", icon: "logos:opencv" },
-    ],
+    category: "AI",
+    items: [{ name: "LangGraph", icon: "si:langgraph" }],
   },
   {
-    category: "Cloud & DevOps",
+    category: "Cloud and tools",
     items: [
-      { name: "AWS Lambda", icon: "logos:aws-lambda" },
-      { name: "S3", icon: "logos:aws-s3" },
-      { name: "DynamoDB", icon: "logos:aws-dynamodb" },
-      { name: "API Gateway", icon: "logos:aws-api-gateway" },
-      { name: "EC2", icon: "logos:aws-ec2" },
+      { name: "AWS (Lambda, S3, DynamoDB, API Gateway, EC2)", icon: "aws" },
       { name: "Docker", icon: "docker" },
-    ],
-  },
-  {
-    category: "Tools & Others",
-    items: [
       { name: "Git", icon: "logos:git-icon" },
       { name: "GitHub", icon: "github" },
-      { name: "VS Code", icon: "visual-studio-code" },
     ],
   },
 ];
+
+const groupWords = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+export const skillsSection: SectionHead = {
+  id: "skills",
+  h2: `The tools I know well, in ${groupWords[skills.length] ?? skills.length} groups.`,
+  muted: skills.map((group) => group.category).join(", ") + ".",
+};
 
 export const contactForm: ContactForm = {
   id: "message",
