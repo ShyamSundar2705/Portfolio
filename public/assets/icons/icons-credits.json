@@ -1,17 +1,5 @@
 [
   {
-    "file": "aws-api-gateway.svg",
-    "icon": "logos:aws-api-gateway",
-    "name": "Aws Api Gateway",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://aws.amazon.com/api-gateway/"
-  },
-  {
     "file": "aws-dynamodb.svg",
     "icon": "logos:aws-dynamodb",
     "name": "Aws Dynamodb",
@@ -22,18 +10,6 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://aws.amazon.com/dynamodb/"
-  },
-  {
-    "file": "aws-ec2.svg",
-    "icon": "logos:aws-ec2",
-    "name": "Aws Ec",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://aws.amazon.com/ec2/"
   },
   {
     "file": "aws-lambda.svg",
@@ -60,15 +36,16 @@
     "markUrl": "https://aws.amazon.com/s3/"
   },
   {
-    "file": "c.svg",
-    "icon": "file:file-type-c",
-    "name": "C",
+    "file": "aws.svg",
+    "icon": "logos:aws",
+    "name": "AWS",
     "kind": "colour",
-    "source": "@iconify-json/vscode-icons@1.2.30",
-    "author": "Roberto Huertas",
-    "licence": "MIT",
-    "url": "https://github.com/vscode-icons/vscode-icons",
-    "trademark": false
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://aws.amazon.com/"
   },
   {
     "file": "css.svg",
@@ -92,30 +69,6 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.docker.com/"
-  },
-  {
-    "file": "fastapi.svg",
-    "icon": "logos:fastapi-icon",
-    "name": "FastAPI",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://fastapi.tiangolo.com/"
-  },
-  {
-    "file": "flask.svg",
-    "icon": "logos:flask",
-    "name": "Flask",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://flask.pocoo.org/"
   },
   {
     "file": "git-icon.svg",
@@ -166,18 +119,6 @@
     "markUrl": "https://www.w3.org/TR/html5/"
   },
   {
-    "file": "hugging-face.svg",
-    "icon": "logos:hugging-face-icon",
-    "name": "Hugging Face",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://huggingface.co/"
-  },
-  {
     "file": "java.svg",
     "icon": "logos:java",
     "name": "Java",
@@ -226,16 +167,16 @@
     "markUrl": "https://www.linkedin.com/"
   },
   {
-    "file": "nextjs.svg",
-    "icon": "logos:nextjs-icon",
-    "name": "Next.js",
+    "file": "mysql.svg",
+    "icon": "logos:mysql-icon",
+    "name": "MySQL",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
     "licence": "CC0-1.0",
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
-    "markUrl": "https://vercel.com/solutions/nextjs"
+    "markUrl": "https://dev.mysql.com/"
   },
   {
     "file": "nodejs.svg",
@@ -248,54 +189,6 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://nodejs.org/"
-  },
-  {
-    "file": "numpy.svg",
-    "icon": "logos:numpy",
-    "name": "Numpy",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://numpy.org/"
-  },
-  {
-    "file": "ollama.svg",
-    "icon": "logos:ollama",
-    "name": "Ollama",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://ollama.com"
-  },
-  {
-    "file": "opencv.svg",
-    "icon": "logos:opencv",
-    "name": "Opencv",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://opencv.org/"
-  },
-  {
-    "file": "pandas-icon.svg",
-    "icon": "logos:pandas-icon",
-    "name": "Pandas",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://pandas.pydata.org/"
   },
   {
     "file": "pdf.svg",
@@ -333,18 +226,6 @@
     "markUrl": "https://facebook.github.io/react/"
   },
   {
-    "file": "scikitlearn.svg",
-    "icon": "si:scikitlearn",
-    "name": "scikit-learn",
-    "kind": "mono",
-    "source": "simple-icons@16.30.0",
-    "author": "Simple Icons Collaborators",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/simple-icons/simple-icons",
-    "trademark": true,
-    "colour": "one-colour fallback in the brand hex"
-  },
-  {
     "file": "si-github.svg",
     "icon": "si:github",
     "name": "GitHub",
@@ -357,50 +238,16 @@
     "colour": "one-colour fallback in the brand hex"
   },
   {
-    "file": "tailwindcss.svg",
-    "icon": "logos:tailwindcss-icon",
-    "name": "Tailwind CSS",
+    "file": "supabase.svg",
+    "icon": "logos:supabase-icon",
+    "name": "Supabase",
     "kind": "colour",
     "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
     "author": "Gil Barbara",
     "licence": "CC0-1.0",
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
-    "markUrl": "https://tailwindcss.com/"
-  },
-  {
-    "file": "typescript.svg",
-    "icon": "logos:typescript-icon",
-    "name": "Typescript",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://www.typescriptlang.org/"
-  },
-  {
-    "file": "ui-languages.svg",
-    "icon": "ui:languages",
-    "name": "Languages",
-    "kind": "line",
-    "source": "@iconify-json/lucide@1.2.100",
-    "author": "Lucide Contributors",
-    "licence": "ISC",
-    "url": "https://github.com/lucide-icons/lucide",
-    "trademark": false
-  },
-  {
-    "file": "ui-message-square-text.svg",
-    "icon": "ui:message-square-text",
-    "name": "Message Square Text",
-    "kind": "line",
-    "source": "@iconify-json/lucide@1.2.100",
-    "author": "Lucide Contributors",
-    "licence": "ISC",
-    "url": "https://github.com/lucide-icons/lucide",
-    "trademark": false
+    "markUrl": "https://supabase.com/"
   },
   {
     "file": "ui-webhook.svg",
@@ -412,53 +259,5 @@
     "licence": "ISC",
     "url": "https://github.com/lucide-icons/lucide",
     "trademark": false
-  },
-  {
-    "file": "visual-studio-code.svg",
-    "icon": "logos:visual-studio-code",
-    "name": "VS Code",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://code.visualstudio.com/"
-  },
-  {
-    "file": "aws.svg",
-    "icon": "logos:aws",
-    "name": "AWS",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://aws.amazon.com/"
-  },
-  {
-    "file": "mysql.svg",
-    "icon": "logos:mysql-icon",
-    "name": "MySQL",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://dev.mysql.com/"
-  },
-  {
-    "file": "supabase.svg",
-    "icon": "logos:supabase-icon",
-    "name": "Supabase",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://supabase.com/"
   }
 ]
