@@ -7,9 +7,13 @@ import { esc, icon } from "@/lib/html";
 // label sits above its icons and the icons wrap. ic-dark turns on icon.css's dark-ground tile: a near-white
 // plate, so every brand colour and the REST APIs glyph (drawn in the dark ground colour) read on it.
 
+// A tool with a detail (AWS and its services) keeps the tile's size: the detail opens in a small popup on
+// hover, on keyboard focus and on tap (the tile takes focus). It stays in the markup for screen readers.
 const tile = (item: SkillItem): string => {
-  const detail = item.detail ? `<span class="skill__detail">${esc(item.detail)}</span>` : "";
-  return `<li class="skill"><span class="skill__text"><span class="t-label">${esc(item.name)}</span>${detail}</span><span class="ic-tile ic-tile--56">${icon(item.icon, 32)}</span></li>`;
+  if (!item.detail) {
+    return `<li class="skill"><span class="t-label">${esc(item.name)}</span><span class="ic-tile ic-tile--56">${icon(item.icon, 32)}</span></li>`;
+  }
+  return `<li class="skill skill--tip" tabindex="0"><span class="t-label">${esc(item.name)}</span><span class="skill__tip">${esc(item.detail)}</span><span class="ic-tile ic-tile--56">${icon(item.icon, 32)}</span></li>`;
 };
 
 const markup = (): string => {

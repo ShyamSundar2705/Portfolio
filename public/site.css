@@ -98,12 +98,26 @@ main > #projects { height: auto; }
 .skills__row { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: var(--s-6); align-items: start; }
 .skills__label { margin: 0; padding-top: 18px; font-size: var(--t-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; color: var(--muted); }
 .skills__items { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-5); }
-.skill { display: grid; justify-items: start; align-content: start; gap: var(--s-2); min-width: 56px; }
+.skill { position: relative; display: grid; justify-items: start; align-content: start; gap: var(--s-2); min-width: 56px; }
 /* the name comes first in the markup (it is the tile's text); the icon sits above it on screen */
 .skill .ic-tile { order: -1; }
-.skill__text { display: grid; gap: 2px; }
 .skill .t-label { line-height: 1.25; }
-.skill__detail { max-width: 22ch; font-size: 12px; line-height: 1.35; color: var(--muted); }
+/* a tool with a detail (AWS): a dotted underline says there is more; the detail opens in a popup under
+   the tile on hover, focus or tap, over the content below, so the row keeps its even spacing */
+.skill--tip { cursor: default; border-radius: 8px; outline-offset: 4px; }
+.skill--tip:focus-visible { outline: 2px solid var(--accent); }
+.skill--tip .t-label { text-decoration: underline dotted color-mix(in oklab, currentColor 55%, transparent); text-underline-offset: 3px; }
+.skill__tip {
+  position: absolute; z-index: 3; top: calc(100% + 8px); left: 0;
+  width: max-content; max-width: 220px; padding: 8px 10px; border-radius: 8px;
+  background: color-mix(in oklab, var(--ink) 94%, var(--bg)); color: var(--bg);
+  font-size: 12px; font-weight: 500; line-height: 1.4;
+  box-shadow: 0 6px 20px color-mix(in oklab, var(--bg) 60%, transparent);
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+.skill--tip:is(:hover, :focus, :focus-within) .skill__tip { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .skill__tip { transition: none; transform: none; } }
 @media (max-width: 639px) {
   .skills__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
   .skills__label { padding-top: 0; }
