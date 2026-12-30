@@ -3,8 +3,8 @@ import type { Project, ProjectVisual } from "@/data/portfolio";
 import { esc, linkAttrs } from "@/lib/html";
 
 // features-2x2 on the dark page (sections-library.md): four cards, each a box with a flush panel on the lit
-// ground holding one kit fragment (assets/ui) rewritten to the project's own subject. Two screens (.g2):
-// the h2 and the first two cards, then the next two. The first card's fragment is the group's one loop.
+// ground holding one kit fragment (assets/ui) rewritten to the project's own subject. One grid under the h2,
+// so the four cards share one height and the rows sit one gutter apart.
 
 const searchIco =
   '<span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span>';
@@ -95,7 +95,7 @@ const placement = (v: ProjectVisual, loop: boolean): string => {
     case "stat":
       return `<div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:32px;--ay-sm:24px"${l}>`;
     case "notify":
-      return `<div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)"${l}>`;
+      return `<div class="at-rise fit at-middle" style="--fit-max:380px;--ax:32px"${l}>`;
     case "toggles":
       return `<div class="at-right to-edge" style="--ax:32px;--ay:56px"${l}>`;
   }
@@ -112,17 +112,11 @@ const card = (p: Project, i: number): string => `<article class="card card--row 
   </div>
 </article>`;
 
-const markup = (): string => `<div class="group">
-    <div class="section-head"><h2 id="projects-h">${esc(projectsSection.h2)} <span class="muted">${esc(projectsSection.muted ?? "")}</span></h2></div>
-    <div class="grid">${projects.slice(0, 2).map(card).join("")}</div>
-  </div>
-  <div class="grid">${projects
-    .slice(2)
-    .map((p, i) => card(p, i + 2))
-    .join("")}</div>`;
+const markup = (): string => `<div class="section-head"><h2 id="projects-h">${esc(projectsSection.h2)} <span class="muted">${esc(projectsSection.muted ?? "")}</span></h2></div>
+  <div class="grid">${projects.map(card).join("")}</div>`;
 
 export const Projects = () => (
-  <section suppressHydrationWarning className="section g2 bg-band bg-bleed" id={projectsSection.id} aria-labelledby="projects-h">
+  <section suppressHydrationWarning className="section bg-band bg-bleed" id={projectsSection.id} aria-labelledby="projects-h">
     <div suppressHydrationWarning className="wrap" dangerouslySetInnerHTML={{ __html: markup() }} />
   </section>
 );

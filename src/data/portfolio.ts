@@ -53,7 +53,6 @@ export interface HeroThread {
 }
 
 export interface Hero {
-  pill: { label: string; more: string; href: string };
   h1: string;
   lead: string;
   windowLabel: string;
@@ -123,6 +122,8 @@ export interface Architecture extends SectionHead {
 export interface SkillItem {
   name: string;
   icon: string;
+  /** a smaller second line under the name (the AWS services) */
+  detail?: string;
 }
 
 export interface Skill {
@@ -221,7 +222,6 @@ export const navLinks: NavLink[] = [
 ];
 
 export const hero: Hero = {
-  pill: { label: "Cognizant Technoverse 2026", more: "See the build", href: "#vaidyascribe" },
   h1: "Full-stack AI developer, Puducherry",
   lead: "I'm Shyam Sundar, a final-year IT student. I build FastAPI backends, React front ends and LLM tools, and deploy them on AWS.",
   windowLabel:
@@ -374,8 +374,8 @@ export const education: Education = {
   year: "2023 to 2027",
 };
 
-// The skills list holds only what Shyam can defend in an interview. AWS is one entry, its services named in
-// brackets, so the heading counts the groups rather than the tiles.
+// The skills list holds only what Shyam can defend in an interview. AWS is one entry, its services on a
+// smaller line under the name. The section shows one row per group.
 export const skills: Skill[] = [
   {
     category: "Languages",
@@ -404,12 +404,12 @@ export const skills: Skill[] = [
   },
   {
     category: "AI",
-    items: [{ name: "LangGraph", icon: "si:langgraph" }],
+    items: [{ name: "LangGraph", icon: "langgraph" }],
   },
   {
     category: "Cloud and tools",
     items: [
-      { name: "AWS (Lambda, S3, DynamoDB, API Gateway, EC2)", icon: "aws" },
+      { name: "AWS", icon: "aws", detail: "Lambda, S3, DynamoDB, API Gateway, EC2" },
       { name: "Docker", icon: "docker" },
       { name: "Git", icon: "logos:git-icon" },
       { name: "GitHub", icon: "github" },
@@ -417,12 +417,9 @@ export const skills: Skill[] = [
   },
 ];
 
-const groupWords = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-
 export const skillsSection: SectionHead = {
   id: "skills",
-  h2: `The tools I know well, in ${groupWords[skills.length] ?? skills.length} groups.`,
-  muted: skills.map((group) => group.category).join(", ") + ".",
+  h2: "The tools I know well.",
 };
 
 export const contactForm: ContactForm = {

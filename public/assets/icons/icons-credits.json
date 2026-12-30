@@ -144,15 +144,14 @@
   },
   {
     "file": "langgraph.svg",
-    "icon": "si:langgraph",
+    "icon": "langgraph",
     "name": "LangGraph",
-    "kind": "mono",
-    "source": "simple-icons@16.30.0",
-    "author": "Simple Icons Collaborators",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/simple-icons/simple-icons",
+    "kind": "colour",
+    "source": "LangChain brand assets (langchain-brand-assets.zip, logos/OSS/SVG/Light/LangGraph_OSS Lockup_light.svg), shown by viewBox to its symbol square only",
+    "author": "LangChain",
+    "url": "https://www.langchain.com/brand-assets",
     "trademark": true,
-    "colour": "one-colour fallback in the brand hex"
+    "markUrl": "https://www.langchain.com/langgraph"
   },
   {
     "file": "linkedin.svg",

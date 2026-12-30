@@ -51,24 +51,30 @@
   .inbox { display: none; }
 }
 @media (max-width: 639px) { .d-win__bar .sp ~ span { display: none; } }
-/* the pill runs on the container's lines once the column is narrow */
-@media (max-width: 1023px) { .hero--centred .hero__c { width: 100%; } .hero--centred .hero__c > .pill { justify-self: stretch; justify-content: center; width: 100%; } }
+@media (max-width: 1023px) { .hero--centred .hero__c { width: 100%; } }
+/* the news pill above the h1 is gone: a little room keeps the h1 off the header */
+.hero--centred .hero__c { padding-top: var(--s-5); }
 
-/* Projects: one panel height for the group of four cards */
-#projects .panel { --p-h: 280px; }
+/* Projects: one grid of four cards under the h2. The section grows with its content (at least one
+   screen) instead of being two fixed screens, so the cards keep their own height and the rows sit one
+   gutter apart, the same as the columns. Every panel has one fixed height; the text above takes any slack. */
+main > #projects { height: auto; }
+#projects .panel { --p-h: 280px; flex: none; height: var(--p-h); }
+#projects .card > p { flex-grow: 1; }
+#projects .grid { row-gap: var(--gutter, 24px); }
 @media (max-width: 1279px) { #projects .panel { --p-h: 220px; } }
-/* 640 to 1023 the cards stack one a row: the panels share what each screen leaves (1024 and 1180 tall) */
 /* the band centres its content by default; this section reads from its top like every other */
 #projects { align-content: start; }
-/* 640 to 1023 the cards stay two-up and the panels take the height each tall screen leaves */
-@media (min-width: 640px) and (max-width: 1023px) { #projects .panel { --p-h: calc(100svh - 520px); } }
-/* the dealt grounds (bg-band, bg-dusk) set a section's floor from --g-screen: whole screens, as the plan says */
-#projects { --g-screen: calc(2 * 100svh); }
+/* StudyTrack: the two notifications sit in the middle of the panel, even ground above and below */
+#projects .stage > .at-middle { top: 0; bottom: 0; display: grid; align-content: center; }
+/* the dealt grounds (bg-band, bg-dusk) set a section's floor from --g-screen */
+#projects { --g-screen: 100svh; }
 #skills { --g-screen: 100svh; }
 @media (max-width: 639px) {
   #projects .panel { --p-h: 88px; }
-  /* the dealt grounds (bg-band, bg-dusk) take their phone height from --g-screen: two whole screens here */
-  #projects { --g-screen: calc(2 * 100lvh); padding-top: var(--padt); }
+  /* the phone's 88px panel would cut the two notifications; this one panel holds both whole */
+  #studytrack .panel { --p-h: 168px; }
+  #projects { --g-screen: 100lvh; padding-top: var(--padt); }
   #projects-h .muted { display: none; }
   /* the phone's shorter panel shows each fragment's first rows whole, never a row half under the edge */
   #projects .ui-search__row:nth-child(n+2), #projects .ui-search__foot, #projects .ui-tg:nth-child(n+3) { display: none; }
@@ -85,23 +91,24 @@
 @media (max-width: 639px) { #aws .panel { --p-h: 300px; } #aws .facts { display: none; } }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
 
-/* Skills: the integrations grid, five tiles across (three below 1024px), each a real icon over its name.
-   The fifteen tiles fill three rows on a desktop and five on a tablet or phone; the AWS tile's long name
-   (its services in brackets) wraps inside its own column. */
-.skills__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-7) var(--gutter, 24px); }
-.skill { display: grid; justify-items: start; gap: var(--s-3); min-width: 0; }
+/* Skills: one row per group, a small label on the left and the group's tools beside it, each tool's icon
+   over its name. 24px between tools, a little more between rows. Below 640px the label sits above. */
+.skills__groups, .skills__items { list-style: none; margin: 0; padding: 0; }
+.skills__groups { display: grid; gap: var(--s-6); }
+.skills__row { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: var(--s-6); align-items: start; }
+.skills__label { margin: 0; padding-top: 18px; font-size: var(--t-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; color: var(--muted); }
+.skills__items { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-5); }
+.skill { display: grid; justify-items: start; align-content: start; gap: var(--s-2); min-width: 56px; }
 /* the name comes first in the markup (it is the tile's text); the icon sits above it on screen */
 .skill .ic-tile { order: -1; }
-.skill .t-label { line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
-/* 640 to 1023: three columns, each tool's icon beside its name */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--gutter, 24px); }
-  .skill { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
-  .skill .ic-tile { order: 0; flex: none; }
-  .skill .ic-tile { --tile: 40px; }
+.skill__text { display: grid; gap: 2px; }
+.skill .t-label { line-height: 1.25; }
+.skill__detail { max-width: 22ch; font-size: 12px; line-height: 1.35; color: var(--muted); }
+@media (max-width: 639px) {
+  .skills__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+  .skills__label { padding-top: 0; }
+  .skills__groups { gap: var(--s-5); }
 }
-@media (min-width: 1024px) and (max-width: 1279px) { .skills__grid { column-gap: var(--s-4); } }
-@media (max-width: 639px) { .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); } }
 
 /* Record: the three figures stacked in the left column */
 .record__stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }

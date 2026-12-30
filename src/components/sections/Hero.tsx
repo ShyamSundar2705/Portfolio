@@ -1,8 +1,7 @@
 import { hero, personal } from "@/data/portfolio";
 import { arrow, esc, linkAttrs } from "@/lib/html";
 
-// The dealt hero: centred (assets/layout/hero-centred.html). A news pill, the h1, the lead and two
-// buttons, then VaidyaScribe's window rising out of the lit frame. The frame carries the page's one
+// The dealt hero: centred (assets/layout/hero-centred.html). The h1, the lead and two buttons, then VaidyaScribe's window rising out of the lit frame. The frame carries the page's one
 // effect (grain-gradient); layout.js plays the exchange (data-ly-steps) and rests under reduced motion.
 
 const w = hero.window;
@@ -16,7 +15,6 @@ const threads = w.threads
 
 const markup = (): string => `<div class="hero-text">
   <div class="hero__c">
-    <a class="pill" href="${esc(hero.pill.href)}"><span>${esc(hero.pill.label)}</span><span class="muted">${esc(hero.pill.more)}</span></a>
     <h1 id="hero-h">${esc(hero.h1)}</h1>
     <p class="hero__lead">${esc(hero.lead)}</p>
     <div class="btn-row">
